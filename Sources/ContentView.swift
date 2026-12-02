@@ -43,7 +43,7 @@ struct ContentView: View {
                          ? "ON. Stop just stops. Safe."
                          : "OFF. Stop re-arms in 60 seconds. You are committed.")
                         .font(.footnote)
-                        .foregroundStyle(killSwitch ? .secondary : .orange)
+                        .foregroundStyle(killSwitch ? Color.secondary : Color.orange)
 
                     Text("Re-arms so far: \(ChainState.repeatCount)")
                     Button("Break chain now", role: .destructive) {

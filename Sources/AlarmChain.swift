@@ -102,7 +102,7 @@ enum AlarmChain {
             tintColor: Color.green
         )
 
-        let configuration = AlarmConfiguration(
+        let configuration = AlarmManager.AlarmConfiguration<ReciteMetadata>(
             schedule: .fixed(date),
             attributes: attributes,
             stopIntent: StopAndRearmIntent(alarmID: id.uuidString),
@@ -150,10 +150,10 @@ enum AlarmChain {
 /// Runs when the system Stop button is tapped, and also when a hardware
 /// button dismisses the alert. This is the heart of the design.
 struct StopAndRearmIntent: LiveActivityIntent {
-    static var title: LocalizedStringResource = "Stop alarm"
-    static var isDiscoverable: Bool = false
-    static var supportedModes: IntentModes = .background
-    static var authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
+    static let title: LocalizedStringResource = "Stop alarm"
+    static let isDiscoverable = false
+    static let supportedModes: IntentModes = .background
+    static let authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
 
     @Parameter(title: "Alarm ID")
     var alarmID: String
@@ -184,11 +184,11 @@ struct StopAndRearmIntent: LiveActivityIntent {
 /// opens the app. The chain stays armed: it is broken only after the
 /// recitation actually passes.
 struct ReciteIntent: LiveActivityIntent {
-    static var title: LocalizedStringResource = "Recite"
-    static var isDiscoverable: Bool = false
-    static var supportedModes: IntentModes = .foreground
-    static var openAppWhenRun: Bool = true
-    static var authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
+    static let title: LocalizedStringResource = "Recite"
+    static let isDiscoverable = false
+    static let supportedModes: IntentModes = .foreground
+    static let openAppWhenRun = true
+    static let authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
 
     @Parameter(title: "Alarm ID")
     var alarmID: String
