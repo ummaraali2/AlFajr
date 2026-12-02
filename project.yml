@@ -1,0 +1,40 @@
+name: ReciteAlarm
+
+options:
+  bundleIdPrefix: com.ummara
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+
+targets:
+  ReciteAlarm:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    info:
+      path: Generated/Info.plist
+      properties:
+        CFBundleDisplayName: Recite
+        CFBundleShortVersionString: "0.1"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        # Required for AlarmKit. Shown to you when the app asks permission.
+        NSAlarmKitUsageDescription: >-
+          Rings your alarm and keeps it ringing until you recite the ayah.
+        # Required later, for step 4.
+        NSMicrophoneUsageDescription: >-
+          Listens to your recitation so the alarm can turn off. Audio stays on
+          this phone and is never uploaded or saved.
+        NSSpeechRecognitionUsageDescription: >-
+          Turns your recitation into text on this phone so it can be matched
+          against the ayah. Nothing is uploaded.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ummara.recitealarm
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: "NO"
+        ENABLE_USER_SCRIPT_SANDBOXING: "YES"

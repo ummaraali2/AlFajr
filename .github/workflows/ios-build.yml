@@ -1,0 +1,61 @@
+# Builds an UNSIGNED .ipa on a free macOS runner.
+#
+# Sideloadly signs it locally with your Apple ID, so no certificates,
+# provisioning profiles or secrets ever go near this repo.
+#
+# The repo must be PUBLIC for these macOS minutes to be free and uncapped.
+
+name: Build iOS app
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:      # lets you trigger a build by hand from the Actions tab
+
+jobs:
+  build:
+    runs-on: macos-26     # needs 26 or later: AlarmKit lives in the iOS 26 SDK
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Environment
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks | grep -i iphoneos || true
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project ReciteAlarm.xcodeproj \
+            -scheme ReciteAlarm \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            ONLY_ACTIVE_ARCH=NO \
+            build
+
+      - name: Package as .ipa
+        run: |
+          # An .ipa is just a zip with the .app inside a Payload folder.
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/ReciteAlarm.app Payload/
+          zip -qry ReciteAlarm.ipa Payload
+          ls -lh ReciteAlarm.ipa
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: ReciteAlarm-ipa
+          path: ReciteAlarm.ipa
+          retention-days: 7

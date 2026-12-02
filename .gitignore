@@ -1,0 +1,9 @@
+*.xcodeproj
+build/
+Generated/
+DerivedData/
+.DS_Store
+
+# python
+__pycache__/
+*.pyc
